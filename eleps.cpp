@@ -24,17 +24,17 @@ void eleps::draw(QPainter& painter) const {
     painter.drawEllipse(QPoint(x,y), radx,rady);
 
 }
-void eleps::cage(QSize AreaSize, QPoint central){
+void eleps:: cage(QSize AreaSize,int dx, int dy){
     const int maxX = std::max(radx , AreaSize.width()  - 1 - radx );
     const int maxY = std::max(rady , AreaSize.height() - 1 - rady );
-    x =( std::clamp(central.x(), radx, maxX));
-    y =( std::clamp(central.y(), rady, maxY));
+    x =( std::clamp(x+dx, radx, maxX));
+    y =( std::clamp(y+dy, rady, maxY));
 }
 
 void eleps::editSize(int inpX,int inpY, QSize AreaSize){
     radx = radx+inpX;
     rady = rady+inpY;
-    cage(AreaSize,QPoint( x,y));
+    cage(AreaSize,x,y);
 }
 void eleps::setSize(int inpx,int inpy){
     radx+=inpx;

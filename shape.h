@@ -2,6 +2,7 @@
 #define SHAPE_H
 #include <QPainter>
 #include <QPoint>
+#include <QDebug>
 class Shape
 {
 protected:
@@ -18,9 +19,12 @@ public:
     void setsel(bool sell) {sel=sell;}
     bool isSelected()const {return sel;}
     void toggsel() {sel=!sel;}
-    void move(QSize AreaSize, int dx,int dy){ cage(AreaSize,QPoint(x+dx,y+dy));}
+    void move(QSize AreaSize, int dx,int dy){
+        cage(AreaSize,dx,dy);
+        qDebug()<<"sadfg";
+    }
     QPoint center() const{return QPoint(x,y);}
-    virtual void cage(QSize AreaSize,QPoint central)=0;
+    virtual void cage(QSize AreaSize,int dx, int dy)=0;
     virtual bool in(const QPoint& p) const = 0;
     virtual void draw(QPainter &painter) const =0;
     virtual void editSize(int inpX,int inpY, QSize AreaSize)=0;

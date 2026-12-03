@@ -34,7 +34,7 @@ void triangle::draw(QPainter& painter) const {
     painter.drawPolygon(triangle);
 
 }
-void triangle::cage(QSize AreaSize, QPoint central) {
+void triangle::cage(QSize AreaSize,int dx, int dy) {
     int h = size * sqrt(3.0) / 2.0;
 
     const int minX = size / 2;
@@ -43,18 +43,18 @@ void triangle::cage(QSize AreaSize, QPoint central) {
     const int minY = 2 * h / 3;
     const int maxY = AreaSize.height() - 1 - h / 3;
 
-    x = std::clamp(central.x(), minX, maxX);
-    y = std::clamp(central.y(), minY, maxY);
+    x = std::clamp(x+dx, minX, maxX);
+    y = std::clamp(y+dy, minY, maxY);
 }
 
 void triangle::editSize(int inpx,int inpy, QSize AreaSize) {
     if (std::max(inpx,inpy) !=0)
     {
         size = std::max(1, size + std::max(inpx,inpy));
-        cage(AreaSize, QPoint(x, y));
+        cage(AreaSize, x, y);
     }else{
         size = std::max(1, size + std::min(inpx,inpy));
-        cage(AreaSize, QPoint(x, y));
+        cage(AreaSize,x, y);
     }
 }
 

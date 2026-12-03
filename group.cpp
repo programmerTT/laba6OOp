@@ -1,11 +1,26 @@
 #include "group.h"
-
-group::group():Shape() {}
-
-void group::cage(QSize AreaSize,QPoint central){
+#include <QDebug>
+group::group():Shape() {
+}
+void group::add(std::shared_ptr<Shape> inp){
+    QPoint inpPos = inp->getPos();
+    xCent.push_back(inpPos.x());
+    yCent.push_back(inpPos.y());
+    int e=0,r=0;
+    for (int i:xCent){
+        e+=i;
+    }
+    for (int i:yCent){
+        r+=i;
+    }
+    this->setPos(e/xCent.size(),r/xCent.size());
+    qDebug()<<e<<r;
+    vec.push_back(inp);
+}
+void group:: cage(QSize AreaSize,int dx, int dy){
     for (const auto &i: vec){
-
-        i->cage(AreaSize,i->getPos()+central);
+        qDebug()<<"хуй";
+        i->cage(AreaSize,dx,dy);
     }
 }
 bool group::in(const QPoint& p) const{

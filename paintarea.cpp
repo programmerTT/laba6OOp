@@ -72,7 +72,7 @@ void PaintArea::mousePressEvent(QMouseEvent *event) {
     } else if (!ctrl) {
         storage.UnSelect();
         if (auto s = factory::createShape(tool, pos.x(), pos.y())) {
-            s->cage(size(), pos);
+            s->cage(size(), 0,0);
             storage.add(s);
         }
     }
@@ -83,7 +83,7 @@ void PaintArea::resizeEvent(QResizeEvent *event){
     QWidget::resizeEvent(event);
     for (int i = storage.count()-1; i>=0; i--){
         std::shared_ptr o = storage.get(i);
-        o->cage(event->size(), o->center());
+        o->cage(event->size(), o->center().x(), o->center().y());
     }
 }
 void PaintArea::keyPressEvent(QKeyEvent *event) {

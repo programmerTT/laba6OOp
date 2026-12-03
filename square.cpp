@@ -17,18 +17,18 @@ void square::draw(QPainter& painter) const{
     }
     painter.drawRect(x-sizex/2,y-sizey/2,sizex,sizey);
 }
-void square::cage(QSize AreaSize, QPoint central){
+void square::cage(QSize AreaSize,int dx, int dy){
     const int maxX = std::max(sizex / 2, AreaSize.width()  - 1 - sizex / 2);
     const int maxY = std::max(sizey / 2, AreaSize.height() - 1 - sizey / 2);
     //Для слишком маленького окна, но надеюсь не дойдет
-    x = std::clamp(central.x(), sizex / 2, maxX);
-    y = std::clamp(central.y(), sizey / 2, maxY);
+    x = std::clamp(x+dx, sizex / 2, maxX);
+    y = std::clamp(y+dy, sizey / 2, maxY);
 }
 
 void square::editSize( int inpx,int inpy,QSize AreaSize){
     sizex+=inpx;
     sizey+=inpy;
-    cage(AreaSize, QPoint(x,y));
+    cage(AreaSize, x,y);
 }
 void square::setSize(int inpx, int inpy){
     sizex+=inpx;

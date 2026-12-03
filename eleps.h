@@ -12,7 +12,7 @@ private:
 
 public:
     eleps(int x, int y);
-    void cage(QSize AreaSize,QPoint central) override;
+    void cage(QSize AreaSize,int dx, int dy) override;
 
     bool in(const QPoint& pt) const override;
     void draw(QPainter& painter) const override;
