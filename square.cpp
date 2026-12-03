@@ -1,0 +1,36 @@
+#include "square.h"
+#include <algorithm>
+#include <QDebug>
+square::square(int x, int y): Shape(x,y){}
+bool square::in(const QPoint& p) const{
+    return (x- sizex/2 < p.x() && p.x()< x + sizex/2) && (y- sizey/2 < p.y() && p.y()< y + sizey/2);
+}
+
+void square::draw(QPainter& painter) const{
+    if (sel){
+        painter.setPen(QPen(Qt::red, 2));
+        painter.setBrush(QBrush(QColor(255,200,200)));
+    }
+    else {
+        painter.setPen(pen);
+        painter.setBrush(bruh);
+    }
+    painter.drawRect(x-sizex/2,y-sizey/2,sizex,sizey);
+}
+void square::cage(QSize AreaSize, QPoint central){
+    const int maxX = std::max(sizex / 2, AreaSize.width()  - 1 - sizex / 2);
+    const int maxY = std::max(sizey / 2, AreaSize.height() - 1 - sizey / 2);
+    //Для слишком маленького окна, но надеюсь не дойдет
+    x = std::clamp(central.x(), sizex / 2, maxX);
+    y = std::clamp(central.y(), sizey / 2, maxY);
+}
+
+void square::editSize( int inpx,int inpy,QSize AreaSize){
+    sizex+=inpx;
+    sizey+=inpy;
+    cage(AreaSize, QPoint(x,y));
+}
+void square::setSize(int inpx, int inpy){
+    sizex+=inpx;
+    sizey+=inpy;
+}

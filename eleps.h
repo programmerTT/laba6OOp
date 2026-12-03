@@ -1,0 +1,23 @@
+#ifndef ELEPS_H
+#define ELEPS_H
+#include <QPainter>
+#include <QPoint>
+#include "shape.h"
+
+class eleps: public Shape
+{
+private:
+    int radx=20, rady=20;
+
+
+public:
+    eleps(int x, int y);
+    void cage(QSize AreaSize,QPoint central) override;
+
+    bool in(const QPoint& pt) const override;
+    void draw(QPainter& painter) const override;
+    void editSize(int inpX,int inpY, QSize AreaSize) override;
+    void setSize(int inpx, int inpy) override;
+};
+
+#endif // ELEPS_H

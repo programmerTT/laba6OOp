@@ -1,0 +1,63 @@
+#include "mainwindow.h"
+#include "ui_mainwindow.h"
+#include <paintarea.h>
+#include <QToolBar>
+#include <QToolButton>
+#include <QStyle>
+
+MainWindow::MainWindow(QWidget *parent)
+    : QMainWindow(parent)
+    , ui(new Ui::MainWindow)
+{
+    ui->setupUi(this);
+
+    PaintArea *paintArea = new PaintArea(this);
+    setCentralWidget(paintArea);
+    // Задаем начальный размер окна
+    resize(800, 600);
+    QToolBar *toolBar = addToolBar(tr("Main Toolbar"));
+    QToolButton *toolBtn = new QToolButton(this);
+    toolBtn->setIcon(QIcon(":/ico/184.png"));
+    toolBtn->setToolTip(tr("Квадрат")); // Установить подсказку
+    toolBar->addWidget(toolBtn);
+    connect(toolBtn , &QToolButton::clicked, this, [paintArea](){
+        paintArea->SetTool(ShapeType::Square);
+    });
+
+    QToolButton *CicrcletoolBtn = new QToolButton(this);
+    CicrcletoolBtn->setIcon(QIcon(":/ico/182.png"));
+    CicrcletoolBtn->setToolTip(tr("Круг"));
+    toolBar->addWidget(CicrcletoolBtn);
+    connect(CicrcletoolBtn, &QToolButton::clicked, this, [paintArea](){
+        paintArea->SetTool(ShapeType::Circle);
+    });
+
+    QToolButton *TriangletoolBtn = new QToolButton(this);
+    TriangletoolBtn->setIcon(QIcon(":/ico/triangle_icon_144069.png"));
+    TriangletoolBtn->setToolTip(tr("Треугольник"));
+    toolBar->addWidget(TriangletoolBtn);
+    connect(TriangletoolBtn, &QToolButton::clicked, this, [paintArea](){
+        paintArea->SetTool(ShapeType::Triangle);
+    });
+
+    QToolButton *ColorBTN = new QToolButton(this);
+    ColorBTN->setIcon(QIcon(":/ico/color.png"));
+    ColorBTN->setToolTip(tr("Изменить цвет"));
+    toolBar->addWidget(ColorBTN);
+    connect(ColorBTN, &QToolButton::clicked, this, [paintArea](){
+        paintArea->SetColor();
+    });
+    QToolButton *groupBtn = new QToolButton(this);
+    groupBtn->setIcon(QIcon(":/ico/group.png"));
+    groupBtn->setToolTip(tr("создать группу"));
+    toolBar->addWidget(groupBtn);
+    connect(groupBtn, &QToolButton::clicked, this, [paintArea](){
+        paintArea->CreateGroup();
+    });
+}
+
+
+MainWindow::~MainWindow()
+{
+    delete ui;
+}

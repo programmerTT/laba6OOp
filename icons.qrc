@@ -1,0 +1,10 @@
+<RCC>
+    <qresource prefix="/">
+        <file>ico/184.png</file>
+        <file>ico/182.png</file>
+        <file>ico/triangle_icon_144069.png</file>
+        <file>ico/green.png</file>
+        <file>ico/color.png</file>
+        <file>ico/group.png</file>
+    </qresource>
+</RCC>

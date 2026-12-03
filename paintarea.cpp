@@ -1,0 +1,132 @@
+#include "paintarea.h"
+#include "movecommand.h"
+#include "sizecomand.h"
+#include <QColorDialog>
+#include "group.h"
+PaintArea::PaintArea(QWidget *parent)
+    : QWidget(parent)
+{
+    setFocusPolicy(Qt::StrongFocus);
+    setAutoFillBackground(true);
+    QPalette pal = palette();
+    pal.setColor(QPalette::Window, Qt::white);
+    setPalette(pal);
+}
+
+// 1. СОБЫТИЕ ОТРИСОВКИ (отрисовывает все объекты из контейнера)
+void PaintArea::paintEvent(QPaintEvent *event) {
+    Q_UNUSED(event);
+    QPainter painter(this);
+
+    for (int i = 0; i < storage.count(); ++i) {
+        std::shared_ptr<Shape> p = storage.get(i);
+        if (p) {
+            p->draw(painter);
+        }
+    }
+}
+void PaintArea::CreateGroup(){
+    auto h = std::make_shared<group>();
+    std::shared_ptr<Shape> in;
+    for (int i =0; i<storage.count();i++){
+        in = storage.get(i);
+        if (in ->isSelected()){
+            h->add(std::move(in));
+
+        }
+    }
+    h->setsel(true);
+    storage.add(std::move(h));
+}
+void PaintArea::SetTool(ShapeType in ){
+    tool = in;
+}
+void PaintArea::SetColor(){
+    QPen pen = QPen(QColorDialog::getColor(Qt::cyan, nullptr, "Выберите цвет обводки"),2);
+    QBrush brush = QBrush(QColorDialog::getColor(Qt::cyan, nullptr, "Выберите цвет заливки"));
+
+    for (int i = 0; i<storage.count();i++){
+        std::shared_ptr<Shape> p = storage.get(i);
+        if (p->isSelected()){
+            p->setColor(pen, brush);
+        }
+    }
+}
+void PaintArea::mousePressEvent(QMouseEvent *event) {
+
+    if (event->button() != Qt::LeftButton ) {
+        QWidget::mousePressEvent(event);
+        return;
+    }
+
+    const QPoint pos = event->pos();
+    const bool ctrl = event->modifiers() & Qt::ControlModifier;
+
+    if (auto hit = storage.topAt(pos)) {
+        if (ctrl) {
+            hit->toggsel();
+        } else {
+            storage.UnSelect();
+            hit->setsel(true);
+        }
+    } else if (!ctrl) {
+        storage.UnSelect();
+        if (auto s = factory::createShape(tool, pos.x(), pos.y())) {
+            s->cage(size(), pos);
+            storage.add(s);
+        }
+    }
+
+    update();
+}
+void PaintArea::resizeEvent(QResizeEvent *event){
+    QWidget::resizeEvent(event);
+    for (int i = storage.count()-1; i>=0; i--){
+        std::shared_ptr o = storage.get(i);
+        o->cage(event->size(), o->center());
+    }
+}
+void PaintArea::keyPressEvent(QKeyEvent *event) {
+    int dx=0,dy=0 ,dxSize=0, dySize=0;
+    std::string flag ="";
+    switch (event->key())
+    {
+    case Qt::Key_D: dx=10;flag = "pos";break;
+        case Qt::Key_W: dy=-10;flag = "pos";break;
+        case Qt::Key_S: dy=10;flag = "pos";break;
+        case Qt::Key_A: dx=-10; flag = "pos";break;
+        case Qt::Key_Up: dySize =2;flag = "size";break;
+        case Qt::Key_Down: dySize=-2;flag = "size";break;
+        case Qt::Key_Left: dxSize =2;flag="size";break;
+        case Qt::Key_Right: dxSize =-2;flag="size";break;
+        case Qt::Key_Delete:storage.removeAllSelect();update();break;
+        case Qt::Key_Z: {
+            if (!history.empty())
+            {
+                history.top()->unexecute();
+                history.pop();
+                update();
+            }
+        }break;
+        default: {QWidget::keyPressEvent(event);}
+    }
+    if (flag==""){
+        return;
+    };
+
+
+    if (flag =="pos")
+    {
+        auto comand = std::make_unique<moveCommand>( dx,dy);
+        comand->execute(storage, PaintArea::size());
+        update();
+        history.push(std::move(comand));
+    }else if(flag =="size"){
+        auto comand = std::make_unique<sizecomand>(dxSize,dySize);
+        comand->execute(storage,PaintArea::size());
+        update();
+        history.push(std::move(comand));
+    }
+
+
+}
