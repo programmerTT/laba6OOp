@@ -13,7 +13,7 @@ private:
 public:
     eleps(int x, int y);
     void cage(QSize AreaSize,int dx, int dy) override;
-
+    QRectF Fhitbox() override;
     bool in(const QPoint& pt) const override;
     void draw(QPainter& painter) const override;
     void editSize(int inpX,int inpY, QSize AreaSize) override;

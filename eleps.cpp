@@ -3,10 +3,21 @@
 #include <qDebug>
 eleps::eleps(int x, int y): Shape(x,y) {};
 
-bool eleps::in(const QPoint& pt) const{
-    int dx = pt.x()-x;
-    int dy = pt.y()-y;
-    return (dx*dx + dy*dy) <(radx*rady);
+QRectF eleps::Fhitbox()
+{
+    return QRectF(x - radx,y - rady,2 * radx,2 * rady);
+}
+
+bool eleps::in(const QPoint& pt) const
+{
+    if (radx <= 0 || rady <= 0) {
+        return false;
+    }
+
+    double dx = double(pt.x() - x) / radx;
+    double dy = double(pt.y() - y) / rady;
+
+    return dx * dx + dy * dy <= 1.0;
 }
 
 void eleps::draw(QPainter& painter) const {

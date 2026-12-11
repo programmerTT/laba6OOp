@@ -6,8 +6,11 @@ class triangle:public Shape
 {
 protected:
     int size =40;
+    double h = size * sqrt(3.0) / 2.0;
+
 public:
     triangle(int x, int y);
+    QRectF Fhitbox() override;
     bool in(const QPoint& p)const override;
     void draw(QPainter &painter)const override ;
     void cage(QSize AreaSize,int dx, int dy) override;

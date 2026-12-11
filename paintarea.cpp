@@ -37,6 +37,7 @@ void PaintArea::CreateGroup(){
     }
     h->setsel(true);
     storage.add(std::move(h));
+    update();
 }
 void PaintArea::SetTool(ShapeType in ){
     tool = in;

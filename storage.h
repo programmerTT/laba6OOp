@@ -11,6 +11,7 @@ private:
 public:
     Storage();
     ~Storage();
+    std::shared_ptr<Shape> extract(int i);
     void add(std::shared_ptr<Shape> obj);
     void remove(); //del all list
     int count(); // кол-во

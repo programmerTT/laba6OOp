@@ -6,10 +6,10 @@
 class group:public Shape{
 protected:
     std::vector<std::shared_ptr<Shape>> vec;
-    std::vector<int> xCent;
-    std::vector<int> yCent;
+    QRectF hitbox;
 public:
     group();
+    QRectF Fhitbox() override;
     void cage(QSize AreaSize,int dx, int dy)override;
     bool in(const QPoint& p) const override;
     void draw(QPainter &painter) const override;

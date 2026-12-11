@@ -2,24 +2,22 @@
 #include <QDebug>
 group::group():Shape() {
 }
+QRectF group::Fhitbox(){
+    QRectF res;
+    for (size_t i ={} ; i<vec.size(); i++){
+        res = res.united(vec[i]->Fhitbox());
+    }
+    hitbox = res;
+    return res;
+}
 void group::add(std::shared_ptr<Shape> inp){
-    QPoint inpPos = inp->getPos();
-    xCent.push_back(inpPos.x());
-    yCent.push_back(inpPos.y());
-    int e=0,r=0;
-    for (int i:xCent){
-        e+=i;
-    }
-    for (int i:yCent){
-        r+=i;
-    }
-    this->setPos(e/xCent.size(),r/xCent.size());
-    qDebug()<<e<<r;
-    vec.push_back(inp);
+    inp -> setsel(false);
+    vec.push_back(std::move(inp));
+    Fhitbox();
+    setPos(Fhitbox().center().x(),Fhitbox().center().y());
 }
 void group:: cage(QSize AreaSize,int dx, int dy){
     for (const auto &i: vec){
-        qDebug()<<"хуй";
         i->cage(AreaSize,dx,dy);
     }
 }
@@ -31,8 +29,12 @@ bool group::in(const QPoint& p) const{
     return in;
 }
 void group::draw(QPainter &painter) const{
+    painter.setBrush(Qt::NoBrush);
+    if (!sel)
+        painter.setPen(QPen(Qt::black));
+    else painter.setPen(QPen(Qt::red));
+    painter.drawRect(hitbox.center().x()-hitbox.width()/2,hitbox.center().y() -hitbox.height()/2, hitbox.width(),hitbox.height());
     for (const auto &i: vec){
-        i->setsel(sel);
         i->draw(painter);
     }
 }

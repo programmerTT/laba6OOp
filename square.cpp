@@ -17,6 +17,10 @@ void square::draw(QPainter& painter) const{
     }
     painter.drawRect(x-sizex/2,y-sizey/2,sizex,sizey);
 }
+QRectF square::Fhitbox()
+{
+    return QRectF(x - sizex / 2.0,y - sizey / 2.0,sizex,sizey);
+}
 void square::cage(QSize AreaSize,int dx, int dy){
     const int maxX = std::max(sizex / 2, AreaSize.width()  - 1 - sizex / 2);
     const int maxY = std::max(sizey / 2, AreaSize.height() - 1 - sizey / 2);

@@ -12,6 +12,7 @@ protected:
 
 public:
     square(int x, int y);
+    QRectF Fhitbox() override;
     bool in(const QPoint& p)const override;
     void draw(QPainter &painter)const override ;
     void cage(QSize AreaSize,int dx, int dy) override;

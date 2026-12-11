@@ -11,6 +11,23 @@ bool triangle::in(const QPoint& pt) const {
            dy <= h / 3.0 + dx / sqrt(3.0) &&
            dy <= h / 3.0 - dx / sqrt(3.0);
 }
+
+QRectF triangle::Fhitbox()
+{
+    QPoint p1(x, y - 2 * h / 3);
+    QPoint p2(x - size / 2, y + h / 3);
+    QPoint p3(x + size / 2, y + h / 3);
+    qreal minX = std::min({p1.x(), p2.x(), p3.x()});
+    qreal maxX = std::max({p1.x(), p2.x(), p3.x()});
+
+    qreal minY = std::min({p1.y(), p2.y(), p3.y()});
+    qreal maxY = std::max({p1.y(), p2.y(), p3.y()});
+
+    return QRectF(
+        QPointF(minX, minY),
+        QPointF(maxX, maxY)
+        );
+}
 void triangle::draw(QPainter& painter) const {
     painter.setRenderHint(QPainter::Antialiasing); //сглаживание
 
@@ -23,11 +40,9 @@ void triangle::draw(QPainter& painter) const {
         painter.setBrush(bruh);
 
     }
-    double h = size * sqrt(3.0) / 2.0;
     QPoint p1(x, y - 2 * h / 3);
     QPoint p2(x - size / 2, y + h / 3);
     QPoint p3(x + size / 2, y + h / 3);
-
     QPolygon triangle;
     triangle << p1 << p2 << p3;
 
