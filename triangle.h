@@ -16,6 +16,9 @@ public:
     void cage(QSize AreaSize,int dx, int dy) override;
     void editSize(int inpx,int inpY, QSize AreaSize) override;
     void setSize(int inpx, int inpy) override ;
+    void load() override;
+    QJsonObject save() override;
+    QString type() override {return "triangle";}
 };
 
 #endif // TRIANGLE_H

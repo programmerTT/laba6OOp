@@ -17,6 +17,9 @@ public:
     void setSize(int inpx,int inpy)override;
     void add(std::shared_ptr<Shape> inp);
     std::vector<std::shared_ptr<Shape>> ungrop();
+    void load() override{};
+    QJsonObject save() override;
+    QString type() override {return "group";}
 };
 
 #endif // GROUP_H

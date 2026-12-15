@@ -18,6 +18,9 @@ public:
     void draw(QPainter& painter) const override;
     void editSize(int inpX,int inpY, QSize AreaSize) override;
     void setSize(int inpx, int inpy) override;
+    void load() override;
+    QJsonObject save() override;
+    QString type() override {return "eleps";}
 };
 
 #endif // ELEPS_H

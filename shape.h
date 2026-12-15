@@ -3,6 +3,7 @@
 #include <QPainter>
 #include <QPoint>
 #include <QDebug>
+#include <QJsonObject>
 class Shape
 {
 protected:
@@ -28,6 +29,9 @@ public:
     virtual void draw(QPainter &painter) const =0;
     virtual void editSize(int inpX,int inpY, QSize AreaSize)=0;
     virtual void setSize(int inpx,int inpy)=0;
+    virtual QJsonObject save()=0;
+    virtual void load()=0;
+    virtual QString type()=0;
 };
 
 #endif // SHAPE_H

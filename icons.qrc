@@ -7,5 +7,7 @@
         <file>ico/color.png</file>
         <file>ico/group.png</file>
         <file>ico/ungroup.png</file>
+        <file>ico/save.png</file>
+        <file>ico/load.png</file>
     </qresource>
 </RCC>

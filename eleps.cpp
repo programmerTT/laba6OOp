@@ -48,3 +48,17 @@ void eleps::setSize(int inpx,int inpy){
     radx+=inpx;
     rady += inpy;
 }
+QJsonObject eleps::save(){
+    QJsonObject file;
+    file ["type"] = "eleps";
+    file ["x"] = x;
+    file ["y"] = y;
+    file ["rx"] = radx;
+    file ["ry"] = rady;
+    file ["pen"] = pen.color().name();
+    file ["brush"] = bruh.color().name();
+    return file;
+}
+void eleps::load(){
+
+}

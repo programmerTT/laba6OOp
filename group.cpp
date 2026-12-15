@@ -1,5 +1,6 @@
 #include "group.h"
 #include <QDebug>
+#include <QJsonArray>
 group::group():Shape() {
 }
 QRectF group::Fhitbox(){
@@ -12,7 +13,7 @@ QRectF group::Fhitbox(){
 }
 void group::add(std::shared_ptr<Shape> inp){
     inp -> setsel(false);
-    vec.push_back(std::move(inp));
+    vec.insert(vec.begin(), inp);
     Fhitbox();
     setPos(hitbox.center().x(),hitbox.center().y());
 }
@@ -42,14 +43,14 @@ bool group::in(const QPoint& p) const{
     return in;
 }
 void group::draw(QPainter &painter) const{
-    painter.setBrush(Qt::NoBrush);
-    if (!sel)
-        painter.setPen(QPen(Qt::black));
-    else painter.setPen(QPen(Qt::red));
-    painter.drawRect(hitbox.center().x()-hitbox.width()/2,hitbox.center().y() -hitbox.height()/2, hitbox.width(),hitbox.height());
     for (const auto &i: vec){
         i->draw(painter);
     }
+    if (!sel)
+        painter.setPen(QPen(Qt::black));
+    else painter.setPen(QPen(Qt::red));
+    painter.setBrush(Qt::NoBrush);
+    painter.drawRect(hitbox.center().x()-hitbox.width()/2,hitbox.center().y() -hitbox.height()/2, hitbox.width(),hitbox.height());
 }
 void group::editSize(int inpX,int inpY, QSize AreaSize){
     for (const auto &i: vec){
@@ -63,5 +64,17 @@ void group::setSize(int inpx,int inpy){
     }
 }
 std::vector<std::shared_ptr<Shape>> group::ungrop(){
-    return std::move(vec);
+    std::vector<std::shared_ptr<Shape>> a = vec;
+    vec.clear();
+    return a;
+}
+QJsonObject group::save(){
+    QJsonObject shape;
+    QJsonArray shapes;
+    shape["type"] = "group";
+    for (auto& i :vec){
+        shapes.append(i->save());
+    }
+    shape ["shapes"] = shapes;
+    return shape;
 }

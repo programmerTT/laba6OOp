@@ -38,3 +38,17 @@ void square::setSize(int inpx, int inpy){
     sizex+=inpx;
     sizey+=inpy;
 }
+QJsonObject square::save(){
+    QJsonObject file;
+    file ["type"] = "square";
+    file ["x"] = x;
+    file ["y"] = y;
+    file ["sizex"] = sizex;
+    file ["sizey"] = sizey;
+    file ["pen"] = pen.color().name();
+    file ["brush"] = bruh.color().name();
+    return file;
+}
+void square::load(){
+
+}

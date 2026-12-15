@@ -76,3 +76,16 @@ void triangle::editSize(int inpx,int inpy, QSize AreaSize) {
 void triangle::setSize(int inpx, int inpy) {
     size = std::max(1, std::max(inpx,inpy));
 }
+QJsonObject triangle::save(){
+    QJsonObject file;
+    file ["type"] = "triangle";
+    file ["x"] = x;
+    file ["y"] = y;
+    file ["size"] = size;
+    file ["pen"] = pen.color().name();
+    file ["brush"] = bruh.color().name();
+    return file;
+}
+void triangle::load(){
+
+}

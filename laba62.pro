@@ -20,6 +20,7 @@ SOURCES += \
 
 HEADERS += \
     Icomand.h \
+    ShapeFactory.h \
     eleps.h \
     factory.h \
     group.h \

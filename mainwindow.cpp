@@ -1,10 +1,11 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
-#include <paintarea.h>
 #include <QToolBar>
 #include <QToolButton>
 #include <QStyle>
-
+#include "paintarea.h"
+#include <QFileDialog>
+#include <QMessageBox>
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
@@ -61,6 +62,33 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ungroupBtn, &QToolButton::clicked, this, [paintArea](){
         paintArea->UnGroup();
     });
+    QToolButton *save = new QToolButton(this);
+    save->setIcon(QIcon(":/ico/save.png"));
+    save->setToolTip(tr("сохр"));
+    toolBar->addWidget(save);
+    connect(save, &QToolButton::clicked,this, [paintArea,this]()
+    {
+        QString path = QFileDialog::getSaveFileName(
+            this,
+            "Сохранить рисунок",
+            "",
+            "JSON Files (*.json)"
+            );
+
+        if (path.isEmpty())
+            return;
+        if (!paintArea->save(path) && !path.isEmpty()) {
+            QMessageBox::warning(this, "Ошибка","Не удалось сохранить файл");
+        }
+    });
+
+    QToolButton *loadBtn = new QToolButton(this);
+    loadBtn->setIcon(QIcon(":/ico/load.png"));
+    loadBtn->setToolTip(tr("загрузить"));
+    toolBar->addWidget(loadBtn);
+    connect(loadBtn, &QToolButton::clicked, this, [paintArea](){
+        paintArea->load();
+    });
 }
 
 
@@ -68,3 +96,5 @@ MainWindow::~MainWindow()
 {
     delete ui;
 }
+
+

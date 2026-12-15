@@ -25,6 +25,8 @@ public slots:
     void SetColor();
     void CreateGroup();
     void UnGroup();
+    bool save(QString path);
+    void load();
 protected:
     std::stack<std::unique_ptr<Icomand>> history;
     void paintEvent(QPaintEvent *event) override;

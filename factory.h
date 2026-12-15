@@ -22,15 +22,14 @@ public:
         switch (type) {
         case ShapeType::Circle:
             return std::make_shared<eleps>(x,y);
-
         case ShapeType::Square:
             return std::make_shared<square>(x,y);
         case ShapeType::Triangle:
             return std::make_shared<triangle>(x,y);
         }
-
         return nullptr;
     }
+
 };
 
 #endif // FACTORY_H

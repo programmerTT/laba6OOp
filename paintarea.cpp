@@ -3,6 +3,9 @@
 #include "sizecomand.h"
 #include <QColorDialog>
 #include "group.h"
+#include <QJsonArray>
+#include <QJsonObject>
+#include <QFile>
 PaintArea::PaintArea(QWidget *parent)
     : QWidget(parent)
 {
@@ -25,6 +28,27 @@ void PaintArea::paintEvent(QPaintEvent *event) {
         }
     }
 }
+bool PaintArea::save(QString path){
+    QJsonObject root;
+    QJsonArray shapes;
+    std::shared_ptr<Shape> inp;
+
+    for (int i = 0; i<storage.count(); i++){
+        inp = storage.get(i);
+        shapes.append(inp->save());
+    }
+    root["shapes"] = shapes;
+    QFile file(path);
+    if (!file.open(QIODevice::WriteOnly))
+        return false;
+
+    QJsonDocument document(root);
+
+    file.write(document.toJson(QJsonDocument::Indented));
+    qDebug()<<"save suc";
+    return true;
+}
+void PaintArea::load(){qDebug()<<"load";}
 void PaintArea::CreateGroup(){
     auto h = std::make_shared<group>();
     std::shared_ptr<Shape> in;
@@ -39,13 +63,21 @@ void PaintArea::CreateGroup(){
     update();
 }
 void PaintArea::UnGroup(){
-    std::shared_ptr<Shape> in;
     for (int i =storage.count()-1; i>=0;i--){
-        in = storage.get(i);
-        if (in ->isSelected()){
-            in->ungrop();
+        auto in = storage.get(i);
+        auto groupp = std::dynamic_pointer_cast<group>(in);
+        if (groupp&&groupp ->isSelected()){
+            auto a  =groupp->ungrop();
+
+            storage.extract(i);
+
+            for (auto& i : a){
+                storage.add(i);
+            }
         }
+
     }
+    update();
 }
 void PaintArea::SetTool(ShapeType in ){
     tool = in;
