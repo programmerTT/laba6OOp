@@ -9,6 +9,7 @@ CONFIG += c++17
 SOURCES += \
     eleps.cpp \
     group.cpp \
+    jsonshapefactory.cpp \
     main.cpp \
     mainwindow.cpp \
     movecommand.cpp \
@@ -24,6 +25,7 @@ HEADERS += \
     eleps.h \
     factory.h \
     group.h \
+    jsonshapefactory.h \
     mainwindow.h \
     movecommand.h \
     paintarea.h \

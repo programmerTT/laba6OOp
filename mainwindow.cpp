@@ -86,8 +86,24 @@ MainWindow::MainWindow(QWidget *parent)
     loadBtn->setIcon(QIcon(":/ico/load.png"));
     loadBtn->setToolTip(tr("загрузить"));
     toolBar->addWidget(loadBtn);
-    connect(loadBtn, &QToolButton::clicked, this, [paintArea](){
-        paintArea->load();
+    connect(loadBtn, &QToolButton::clicked, this, [paintArea,this](){
+        QString fileName = QFileDialog::getOpenFileName(
+            this,
+            "Открыть рисунок",
+            "",
+            "JSON files (*.json)"
+            );
+
+        if (fileName.isEmpty())
+            return;
+
+        if (!paintArea->load(fileName)) {
+            QMessageBox::warning(
+                this,
+                "Ошибка",
+                "Не удалось загрузить файл."
+                );
+        }
     });
 }
 

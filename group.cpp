@@ -78,3 +78,14 @@ QJsonObject group::save(){
     shape ["shapes"] = shapes;
     return shape;
 }
+void group::load(const QJsonObject& obj, const ShapeFactory& factory){
+
+    QJsonArray children = obj["shapes"].toArray();
+
+    for (const auto& value : children) {
+        auto child = factory.createShape(value.toObject());
+        if (child)
+            add(std::move(child));
+    }
+
+}

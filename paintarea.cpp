@@ -48,7 +48,49 @@ bool PaintArea::save(QString path){
     qDebug()<<"save suc";
     return true;
 }
-void PaintArea::load(){qDebug()<<"load";}
+bool PaintArea::load(QString name){
+    QFile file(name);
+
+    if (!file.open(QIODevice::ReadOnly))
+        return false;
+
+    QByteArray data = file.readAll();
+    file.close();
+
+    QJsonParseError error;
+
+    QJsonDocument document =
+        QJsonDocument::fromJson(data, &error);
+
+    if (error.error != QJsonParseError::NoError ||
+        !document.isObject())
+    {
+        return false;
+    }
+
+    QJsonObject root = document.object();
+
+    QJsonArray shapesArray = root["shapes"].toArray();
+
+    JsonShapeFactory factory;
+
+    for (const QJsonValue& value : shapesArray)
+    {
+        if (!value.isObject())
+            return false;
+
+        auto shape = factory.createShape(value.toObject());
+
+        if (!shape)
+            return false;
+
+        storage.add(shape);
+    }
+
+    update();
+
+    return true;
+}
 void PaintArea::CreateGroup(){
     auto h = std::make_shared<group>();
     std::shared_ptr<Shape> in;

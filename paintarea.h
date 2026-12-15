@@ -8,6 +8,7 @@
 #include "storage.h"
 #include "factory.h"
 #include <stack>
+#include "jsonshapefactory.h"
 
 class PaintArea : public QWidget {
     Q_OBJECT
@@ -26,7 +27,7 @@ public slots:
     void CreateGroup();
     void UnGroup();
     bool save(QString path);
-    void load();
+    bool load(QString name);
 protected:
     std::stack<std::unique_ptr<Icomand>> history;
     void paintEvent(QPaintEvent *event) override;

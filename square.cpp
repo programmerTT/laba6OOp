@@ -49,6 +49,13 @@ QJsonObject square::save(){
     file ["brush"] = bruh.color().name();
     return file;
 }
-void square::load(){
+void square::load(const QJsonObject& obj, const ShapeFactory& factory){
 
+    x = obj["x"].toInt();
+    y = obj["y"].toInt();
+
+    sizex = obj["sidex"].toInt();
+    sizey = obj["sidey"].toInt();
+    pen.setColor(QColor(obj["pen"].toString()));
+    bruh.setColor(QColor(obj["brush"].toString()));
 }

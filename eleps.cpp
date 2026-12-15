@@ -59,6 +59,13 @@ QJsonObject eleps::save(){
     file ["brush"] = bruh.color().name();
     return file;
 }
-void eleps::load(){
+void eleps::load(const QJsonObject& obj, const ShapeFactory& factory) {
+    x = obj["x"].toInt();
+    y = obj["y"].toInt();
 
+    radx = obj["rx"].toInt();
+    rady = obj["ry"].toInt();
+
+    pen.setColor(QColor(obj["pen"].toString()));
+    bruh.setColor(QColor(obj["brush"].toString()));
 }

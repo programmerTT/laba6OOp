@@ -86,6 +86,12 @@ QJsonObject triangle::save(){
     file ["brush"] = bruh.color().name();
     return file;
 }
-void triangle::load(){
+void triangle::load(const QJsonObject& obj, const ShapeFactory& factory){
+    x = obj["x"].toInt();
+    y = obj["y"].toInt();
 
+    size = obj["size"].toInt();
+
+    pen.setColor(QColor(obj["pen"].toString()));
+    bruh.setColor(QColor(obj["brush"].toString()));
 }

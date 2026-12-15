@@ -4,6 +4,7 @@
 #include <QPoint>
 #include <QDebug>
 #include <QJsonObject>
+#include "ShapeFactory.h"
 class Shape
 {
 protected:
@@ -30,7 +31,7 @@ public:
     virtual void editSize(int inpX,int inpY, QSize AreaSize)=0;
     virtual void setSize(int inpx,int inpy)=0;
     virtual QJsonObject save()=0;
-    virtual void load()=0;
+    virtual void load(const QJsonObject& obj, const ShapeFactory& factory)=0;
     virtual QString type()=0;
 };
 

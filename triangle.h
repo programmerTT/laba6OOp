@@ -10,13 +10,14 @@ protected:
 
 public:
     triangle(int x, int y);
+    triangle()=default;
     QRectF Fhitbox() override;
     bool in(const QPoint& p)const override;
     void draw(QPainter &painter)const override ;
     void cage(QSize AreaSize,int dx, int dy) override;
     void editSize(int inpx,int inpY, QSize AreaSize) override;
     void setSize(int inpx, int inpy) override ;
-    void load() override;
+    void load(const QJsonObject& obj, const ShapeFactory& factory) override;
     QJsonObject save() override;
     QString type() override {return "triangle";}
 };
