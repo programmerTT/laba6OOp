@@ -24,6 +24,7 @@ public slots:
     void SetTool(ShapeType in);
     void SetColor();
     void CreateGroup();
+    void UnGroup();
 protected:
     std::stack<std::unique_ptr<Icomand>> history;
     void paintEvent(QPaintEvent *event) override;

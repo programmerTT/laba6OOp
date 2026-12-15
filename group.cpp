@@ -14,12 +14,25 @@ void group::add(std::shared_ptr<Shape> inp){
     inp -> setsel(false);
     vec.push_back(std::move(inp));
     Fhitbox();
-    setPos(Fhitbox().center().x(),Fhitbox().center().y());
+    setPos(hitbox.center().x(),hitbox.center().y());
 }
-void group:: cage(QSize AreaSize,int dx, int dy){
-    for (const auto &i: vec){
-        i->cage(AreaSize,dx,dy);
+void group::cage(QSize AreaSize, int dx, int dy)
+{
+    double minDx = -hitbox.left();
+    double maxDx = AreaSize.width() - hitbox.right()-1;
+
+    double minDy = -hitbox.top();
+    double maxDy = AreaSize.height() - hitbox.bottom()-1;
+
+    if (minDx > maxDx || minDy > maxDy) {
+        return;
     }
+    int moveX = std::clamp(dx,static_cast<int>(std::ceil(minDx)),static_cast<int>(std::floor(maxDx)));
+    int moveY = std::clamp(dy,static_cast<int>(std::ceil(minDy)),static_cast<int>(std::floor(maxDy)));
+    for (const auto& shape : vec) {
+        shape->cage(AreaSize, moveX, moveY);
+    }
+    Fhitbox();
 }
 bool group::in(const QPoint& p) const{
     bool in=false;
@@ -42,6 +55,7 @@ void group::editSize(int inpX,int inpY, QSize AreaSize){
     for (const auto &i: vec){
         i->editSize(inpX, inpY, AreaSize);
     }
+    Fhitbox();
 }
 void group::setSize(int inpx,int inpy){
     for (const auto &i: vec){

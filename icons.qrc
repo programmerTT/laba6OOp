@@ -6,5 +6,6 @@
         <file>ico/green.png</file>
         <file>ico/color.png</file>
         <file>ico/group.png</file>
+        <file>ico/ungroup.png</file>
     </qresource>
 </RCC>

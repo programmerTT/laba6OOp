@@ -32,7 +32,7 @@ void square::cage(QSize AreaSize,int dx, int dy){
 void square::editSize( int inpx,int inpy,QSize AreaSize){
     sizex+=inpx;
     sizey+=inpy;
-    cage(AreaSize, x,y);
+    cage(AreaSize, 0,0);
 }
 void square::setSize(int inpx, int inpy){
     sizex+=inpx;

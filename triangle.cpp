@@ -69,7 +69,7 @@ void triangle::editSize(int inpx,int inpy, QSize AreaSize) {
         cage(AreaSize, x, y);
     }else{
         size = std::max(1, size + std::min(inpx,inpy));
-        cage(AreaSize,x, y);
+        cage(AreaSize,0,0);
     }
 }
 

@@ -8,15 +8,12 @@ QRectF eleps::Fhitbox()
     return QRectF(x - radx,y - rady,2 * radx,2 * rady);
 }
 
-bool eleps::in(const QPoint& pt) const
-{
+bool eleps::in(const QPoint& pt) const{
     if (radx <= 0 || rady <= 0) {
         return false;
     }
-
     double dx = double(pt.x() - x) / radx;
     double dy = double(pt.y() - y) / rady;
-
     return dx * dx + dy * dy <= 1.0;
 }
 
@@ -45,7 +42,7 @@ void eleps:: cage(QSize AreaSize,int dx, int dy){
 void eleps::editSize(int inpX,int inpY, QSize AreaSize){
     radx = radx+inpX;
     rady = rady+inpY;
-    cage(AreaSize,x,y);
+    cage(AreaSize,0,0);
 }
 void eleps::setSize(int inpx,int inpy){
     radx+=inpx;

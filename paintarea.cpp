@@ -28,16 +28,24 @@ void PaintArea::paintEvent(QPaintEvent *event) {
 void PaintArea::CreateGroup(){
     auto h = std::make_shared<group>();
     std::shared_ptr<Shape> in;
-    for (int i =0; i<storage.count();i++){
+    for (int i =storage.count()-1; i>=0;i--){
         in = storage.get(i);
         if (in ->isSelected()){
-            h->add(std::move(in));
-
+            h->add(storage.extract(i));
         }
     }
     h->setsel(true);
     storage.add(std::move(h));
     update();
+}
+void PaintArea::UnGroup(){
+    std::shared_ptr<Shape> in;
+    for (int i =storage.count()-1; i>=0;i--){
+        in = storage.get(i);
+        if (in ->isSelected()){
+            in->ungrop();
+        }
+    }
 }
 void PaintArea::SetTool(ShapeType in ){
     tool = in;

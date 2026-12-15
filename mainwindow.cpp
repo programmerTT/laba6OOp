@@ -54,6 +54,13 @@ MainWindow::MainWindow(QWidget *parent)
     connect(groupBtn, &QToolButton::clicked, this, [paintArea](){
         paintArea->CreateGroup();
     });
+    QToolButton *ungroupBtn = new QToolButton(this);
+    ungroupBtn->setIcon(QIcon(":/ico/ungroup.png"));
+    ungroupBtn->setToolTip(tr("разгруппировка"));
+    toolBar->addWidget(ungroupBtn);
+    connect(ungroupBtn, &QToolButton::clicked, this, [paintArea](){
+        paintArea->UnGroup();
+    });
 }
 
 
